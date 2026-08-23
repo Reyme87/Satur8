@@ -369,3 +369,4 @@ appsettings.Development.json
 appsettings.Production.json
 .env
 .env.local
+/.env.example
