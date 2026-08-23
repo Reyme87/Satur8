@@ -363,3 +363,9 @@ MigrationBackup/
 FodyWeavers.xsd
 /Satur8.WPF/appsettings.json
 /Satur8.UI/appsettings.json
+/Satur8.UI/appsettings.Development.json
+/Satur8.UI/appsettings.Production.json
+appsettings.Development.json
+appsettings.Production.json
+.env
+.env.local
