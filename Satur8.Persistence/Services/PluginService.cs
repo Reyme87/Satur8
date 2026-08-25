@@ -18,9 +18,7 @@ namespace Satur8.Persistence.Services
 
             var builder = new ConfigurationBuilder()
                 .SetBasePath(basePath)
-                .AddJsonFile("appsettings.json", optional: false)
-                .AddJsonFile("appsettings.Development.json", optional: true)
-                .AddEnvironmentVariables();
+                .AddJsonFile("appsettings.json", optional: false);
 
             IConfiguration configuration = builder.Build();
 
