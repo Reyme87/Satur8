@@ -11,6 +11,7 @@
 	<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
 	<VstPluginName>Satur8.UIBridge</VstPluginName>
 	<VstOutputDir>C:\Program Files\Common Files\VST3\$(VstPluginName).vst3\Contents\x86_64-win</VstOutputDir>
+    <UserSecretsId>cf8b38ec-f984-4ac5-9445-7e87ff1091d4</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -60,16 +61,23 @@
 
 		<MakeDir Directories="$(VstOutputDir)" />
 
-		<Copy SourceFiles="$(NuGetPackageRoot)audioplugsharpvst3\0.7.9\contentFiles\vst\AudioPlugSharpVst.vst3" DestinationFiles="$(VstOutputDir)\$(VstPluginName).vst3" />
+		<Copy SourceFiles="$(NuGetPackageRoot)audioplugsharpvst3\0.7.9\contentFiles\vst\AudioPlugSharpVst.vst3"
+			  DestinationFiles="$(VstOutputDir)\$(VstPluginName).vst3" />
 
-		<Copy SourceFiles="$(NuGetPackageRoot)audioplugsharpvst3\0.7.9\contentFiles\vst\AudioPlugSharpVst.runtimeconfig.json" DestinationFiles="$(VstOutputDir)\$(VstPluginName).runtimeconfig.json" />
+		<Copy SourceFiles="$(NuGetPackageRoot)audioplugsharpvst3\0.7.9\contentFiles\vst\AudioPlugSharpVst.runtimeconfig.json"
+			  DestinationFiles="$(VstOutputDir)\$(VstPluginName).runtimeconfig.json" />
+
+		<Copy SourceFiles="$(NuGetPackageRoot)audioplugsharpwpf\0.7.9\lib\net8.0-windows7.0\AudioPlugSharpWPF.dll"
+			  DestinationFolder="$(VstOutputDir)" />
 
 		<ItemGroup>
-			<PluginFiles Include="$(OutDir)\*.dll" />
-			<PluginFiles Include="$(OutDir)\*.json" />
+			<PluginFiles Include="$(OutDir)*.dll" />
+			<PluginFiles Include="$(OutDir)*.json" />
 		</ItemGroup>
 
-		<Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(VstOutputDir)" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(PluginFiles)"
+			  DestinationFolder="$(VstOutputDir)"
+			  SkipUnchangedFiles="false" />
 
 	</Target>
 
